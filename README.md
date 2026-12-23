@@ -6,7 +6,7 @@ for Android. It is made for black-and-white E-Ink, but an E-Ink screen is not re
 
 This repository contains only the patches, no Brave APK. BraveInk is not affiliated with Brave Software, Bigme or the Morphe project.
 
-> **Status:** Work in progress. BraveInk has been tested on a single device, a Bigme HiBreak (Android 11). Use at your own Risk. This is a Vibecoded project: I organized, planned and tested it myself on my own hardware. If you don't like that, don't use it!
+> BraveInk has been tested on a single device, a Bigme HiBreak (Android 11). Use at your own Risk. This is a Vibecoded project: I organized, planned and tested it myself on my own hardware. If you don't like that, don't use it!
 
 ## Features
 - No animations, no smooth scrolling, reduced motion
