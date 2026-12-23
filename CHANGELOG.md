@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - New patch: Brave Search as homepage, for new tabs and the home button unless you set your own.
 - Patch names and the E-Ink menu are in English; the menu can be switched to German.

@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
     {
-      "name": "E-Ink: Adressleiste ohne Symbol-Hintergrund",
-      "description": "Macht den Hintergrund der Brave-Symbole in der Adressleiste durchsichtig, damit der Rahmen sichtbar bleibt.",
+      "name": "E-Ink: Address bar without icon background",
+      "description": "Makes the background of the Brave icons in the address bar transparent so the frame stays visible.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -44,8 +44,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Brave News aus",
-      "description": "Entfernt Brave News.",
+      "name": "E-Ink: Bigme-style menus and dialogs",
+      "description": "Menus and dialogs: black frames and lines instead of shadows; the tab view is unchanged.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -85,8 +85,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Brave Rewards aus",
-      "description": "Entfernt Brave Rewards (Belohnungen, BAT-Symbol).",
+      "name": "E-Ink: Bigme-style settings",
+      "description": "Settings and subpages: centred title, black dividers, larger text, check boxes instead of switches.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -126,8 +126,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Brave Talk aus",
-      "description": "Entfernt Brave Talk (Videoanrufe).",
+      "name": "E-Ink: Black Brave lion",
+      "description": "Draws the orange Brave lion black. Grey still means that Shields are off.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -167,8 +167,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Brave VPN aus",
-      "description": "Entfernt das (kostenpflichtige) Brave VPN.",
+      "name": "E-Ink: Bottom toolbar after rotating",
+      "description": "Fixes a Brave bug: the bottom toolbar was missing in portrait after rotating to landscape and back.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -208,8 +208,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Brave Wallet aus",
-      "description": "Entfernt das Krypto-Wallet.",
+      "name": "E-Ink: Brave News off",
+      "description": "Removes Brave News.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -249,8 +249,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Einstellungen im Bigme-Stil",
-      "description": "Einstellungen und Unterseiten: Titel mittig, schwarze Trennlinien, größere Schrift, Kästchen statt Schalter.",
+      "name": "E-Ink: Brave Rewards off",
+      "description": "Removes Brave Rewards (rewards, BAT icon).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -290,8 +290,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Einstellungen im Menü",
-      "description": "Eintrag „E-Ink“ im Drei-Punkte-Menü: eingebaute Patches an- und abschalten und fein einstellen.",
+      "name": "E-Ink: Brave Search as homepage",
+      "description": "New tabs and home open search.brave.com unless you set your own homepage in Brave.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -331,8 +331,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Graustufen und Kontrast",
-      "description": "Wandelt alle festen Farben in Schwarz, Weiß und Grau um.",
+      "name": "E-Ink: Brave Talk off",
+      "description": "Removes Brave Talk (video calls).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -372,8 +372,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Kontrast auf jeder Seite",
-      "description": "Graustufen, Kontrast, dunkle Seiten umkehren, schon vor dem ersten Bild. Umschalten: Lautstärke „Lauter“ lang halten.",
+      "name": "E-Ink: Brave VPN off",
+      "description": "Removes the (paid) Brave VPN.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -413,8 +413,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Lautstärketasten blättern",
-      "description": "Lauter = eine Seite hoch, Leiser = eine Seite runter (statt Lautstärke).",
+      "name": "E-Ink: Brave Wallet off",
+      "description": "Removes the crypto wallet.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -454,8 +454,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Leo (KI) aus",
-      "description": "Entfernt den KI-Assistenten Leo.",
+      "name": "E-Ink: Contrast on every page",
+      "description": "Greyscale, contrast, dark pages shown light, from the first frame on. Toggle: hold volume up.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -495,8 +495,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Menüs und Dialoge im Bigme-Stil",
-      "description": "⋮-Menü, Kontextmenüs und Dialoge: schwarzer Rahmen und Trennlinien statt Schatten. Tab-Ansicht bleibt unverändert.",
+      "name": "E-Ink: Frame around the address bar",
+      "description": "Draws a black 1.5 dp frame around the address bar.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -536,8 +536,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Name und Icon",
-      "description": "Nennt die App \"Brave E-Ink\" und nutzt ein schwarz-weißes Icon.",
+      "name": "E-Ink: Greyscale and contrast",
+      "description": "Turns all fixed colours into black, white and grey.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -577,8 +577,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Neue Tabs öffnen die Startseite",
-      "description": "Neue Tabs zeigen die eingestellte Startseite statt des bunten Neuer-Tab-Bildschirms.",
+      "name": "E-Ink: Ignore page colour",
+      "description": "The toolbar no longer takes the page's theme-color (no dark grey on GitHub).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -618,8 +618,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Nutzungs-Ping aus",
-      "description": "Sendet keinen täglichen Nutzungs-Ping an Brave.",
+      "name": "E-Ink: Leo (AI) off",
+      "description": "Removes the AI assistant Leo.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -659,8 +659,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Nutzungsstatistik aus",
-      "description": "Sendet keine Produktstatistik (P3A) an Brave.",
+      "name": "E-Ink: Name and icon",
+      "description": "Names the app \"Brave E-Ink\" and uses a black-and-white icon.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -700,8 +700,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Playlist aus",
-      "description": "Entfernt die Brave-Playlist.",
+      "name": "E-Ink: New tabs open the homepage",
+      "description": "New tabs show your homepage instead of the colourful new tab screen.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -741,8 +741,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Rahmen um die Adressleiste",
-      "description": "Zeichnet einen schwarzen 1,5-dp-Rahmen um die Adressleiste.",
+      "name": "E-Ink: No animations",
+      "description": "Sets the duration of all animations to 0 (less ghosting on E-Ink).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -782,8 +782,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Schwarzer Brave-Löwe",
-      "description": "Zeichnet den orangen Brave-Löwen schwarz. Grau bedeutet weiterhin, dass der Schutz aus ist.",
+      "name": "E-Ink: Own package ID",
+      "description": "Changes com.brave.browser to com.brave.browser.eink so it installs next to the normal Brave.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -823,8 +823,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Scroll- und Render-Schalter",
-      "description": "Setzt Chromium-Schalter: kein Smooth-Scrolling, reduzierte Bewegung, Graustufen-Text.",
+      "name": "E-Ink: Page with the volume keys",
+      "description": "Volume up = one page up, volume down = one page down (instead of volume).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -864,8 +864,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Seitenfarbe ignorieren",
-      "description": "Die Werkzeugleiste übernimmt nicht mehr die theme-color der Seite (kein Dunkelgrau auf GitHub).",
+      "name": "E-Ink: Playlist off",
+      "description": "Removes Brave Playlist.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -905,8 +905,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Untere Leiste nach dem Drehen",
-      "description": "Behebt einen Brave-Fehler: Nach Querformat und zurück fehlte im Hochformat die untere Leiste.",
+      "name": "E-Ink: Scrolling and rendering switches",
+      "description": "Sets Chromium switches: no smooth scrolling, reduced motion, greyscale text.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -946,8 +946,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Web Discovery aus",
-      "description": "Nimmt nicht am Web Discovery Project teil.",
+      "name": "E-Ink: Settings in the menu",
+      "description": "An E-Ink entry in the three-dot menu: switch built-in patches on and off and adjust them. English or German.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -987,8 +987,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: Webseiten stillhalten",
-      "description": "GIFs bleiben stehen, CSS-Animationen springen direkt ans Ziel, stumme Autoplay-Videos starten nicht von selbst.",
+      "name": "E-Ink: Still web pages",
+      "description": "GIFs stand still, CSS animations jump to their end, muted autoplay videos do not start by themselves.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1028,8 +1028,8 @@
       "options": []
     },
     {
-      "name": "E-Ink: eigene Paket-ID",
-      "description": "Ändert com.brave.browser in com.brave.browser.eink, damit sie neben dem normalen Brave installierbar ist.",
+      "name": "E-Ink: Usage ping off",
+      "description": "Sends no daily usage ping to Brave.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1069,8 +1069,49 @@
       "options": []
     },
     {
-      "name": "E-Ink: keine Animationen",
-      "description": "Setzt die Dauer aller Animationen auf 0 (weniger Ghosting auf E-Ink).",
+      "name": "E-Ink: Usage statistics off",
+      "description": "Sends no product statistics (P3A) to Brave.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": "Brave",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FB542B",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.102.72",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.101.67",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "E-Ink: Web Discovery off",
+      "description": "Does not take part in the Web Discovery Project.",
       "default": true,
       "category": null,
       "compatiblePackages": [

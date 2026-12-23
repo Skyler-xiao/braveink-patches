@@ -6,9 +6,6 @@ for Android. It is made for black-and-white E-Ink, but an E-Ink screen is not re
 
 This repository contains only the patches, no Brave APK. BraveInk is not affiliated with Brave Software, Bigme or the Morphe project.
 
-> **Not in a release yet:** the Brave Search homepage patch, the English patch names and menu, and the round icon fix
-> are on `main`; release 1.0.0 does not contain them.
-
 > **Status:** Work in progress. BraveInk has been tested on a single device, a Bigme HiBreak (Android 11). Use at your own Risk. This is a Vibecoded project: I organized, planned and tested it myself on my own hardware. If you don't like that, don't use it!
 
 ## Features
@@ -63,11 +60,11 @@ For larger text, use Brave settings > Accessibility > Text scaling.
 ## Tested
 | Where | What |
 |---|---|
-| Bigme HiBreak (Android 11, arm64), Brave 1.102.72 | All features; the volume key switches (swap, hold, off) measured one by one |
+| Bigme HiBreak (Android 11, arm64), Brave 1.102.72 | All features; the volume key switches (swap, hold, off) measured one by one; 1.1.0: English and German menu, homepage |
 | Waydroid (Android 13, x86_64), Brave 1.102.72 | Start, contrast mode on and off on a colour screen, page scrolling, volume with page scrolling on and off, E-Ink menu |
 | Waydroid, fresh install | Brave Search on first start, home button and new tab; switch off; own homepage takes priority; English and German menu |
 | Morphe Manager 2.12.0 in Waydroid | Adding this repository as a source, patching with the 27 patches of 1.0.0, installing and starting |
-| Brave 1.101.67 (arm64) | All 27 patches of 1.0.0 apply; the release was not run with it |
+| Brave 1.101.67 (arm64) | All 28 patches of 1.1.0 apply; not run with it |
 
 ## Known limitations
 - While page scrolling is switched on, the volume keys do not change the volume in this app.
