@@ -1,0 +1,80 @@
+# BraveInk
+
+Brave for black-and-white E-Ink. BraveInk is a set of patches for [Morphe](https://morphe.software/) that adapts the
+official Brave APK for Android to E-Ink screens. The patched app is called **Brave E-Ink**, uses the package ID
+`com.brave.browser.eink` and is installed next to the normal Brave.
+
+This repository contains only the patches, no Brave APK. BraveInk is not affiliated with Brave Software, Bigme or the Morphe project.
+
+> **Status:** Work in progress. BraveInk has been tested on a single device, a Bigme HiBreak (Android 11). Use at your own Risk. This is a Vibecoded project: I organized, planned and tested it myself on my own hardware. If you don't like that, don't use it!
+
+## Features
+- No animations, no smooth scrolling, reduced motion
+- Black, white and grey colours, also for the app icon and the Brave lion
+- Page contrast: greyscale, darker pale text, dark pages shown light
+- Pages hold still: GIFs, CSS animations and autoplay videos do not move on their own
+- Page scrolling with the volume keys; hold **volume up** to switch the contrast mode on or off
+- Frame around the address bar; menus, dialogs and settings with lines and borders instead of shadows
+- New tabs open your homepage
+- Rewards, Wallet, News, VPN, Talk, Leo, Playlist, usage statistics, usage ping and Web Discovery can each be switched off
+- An **E-Ink** entry in the Brave menu to switch the built-in patches on and off
+- Fixes the missing bottom toolbar after rotating the screen
+
+There are 27 patches in total. All of them can be selected one by one and are enabled by default.
+The patch names, the E-Ink menu and its messages are in German.
+
+## Requirements
+- Android device with an arm64 processor and an E-Ink screen
+- [Morphe Manager](https://morphe.software/)
+- `BraveMonoarm64.apk` from the [Brave releases](https://github.com/brave/brave-browser/releases); tested with **1.102.72** and 1.101.67
+
+## Installation
+1. Download `BraveMonoarm64.apk`.
+2. Add this repository as a patch source in Morphe Manager: [add to Morphe](https://morphe.software/add-source?github=Skyler-xiao/braveink-patches)
+   or enter `https://github.com/Skyler-xiao/braveink-patches`.
+3. Select the APK, patch it and install the result.
+
+Back up Morphe's signing key. Without it, a later version cannot be installed as an update of the app.
+
+To remove BraveInk, uninstall **Brave E-Ink**.
+
+## Usage
+| Action | Result |
+|---|---|
+| Menu (⋮) > **E-Ink** | Switch patches on or off; some apply at once, others after the restart button |
+| Volume down / up | One page down / up |
+| Hold volume up | Contrast mode on or off |
+| Brave settings > Homepage | Sets the page opened by new tabs and the home button |
+
+For larger text, use Brave settings > Accessibility > Text scaling.
+
+## Known limitations
+- The volume keys do not change the volume in this app.
+- Brave on Android has no support for browser extensions, and BraveInk does not add it.
+- Do not force stop the app. On the HiBreak, about every second start after a force stop hangs; the unpatched Brave does the same.
+- With the contrast mode on, web pages are greyscale. Small icons on dark pages stay inverted, and background images from stylesheets are not detected.
+- Darkening turns blue links black. Links in running text are underlined; buttons, menus and standalone links are not.
+- Switching off Brave services uses Brave's enterprise policies, so the menu shows "Managed browser".
+- A new Brave version can break single patches; the patcher names the ones that fail.
+
+## Contributing
+Contributions are welcome. For bug reports, please open an issue with the Brave version, your device and the patcher log.
+For larger changes, please open an issue first.
+
+A new patch that should appear in the E-Ink menu needs `dependsOn(menuEntry("id"))`, a check of `EinkConfig.on("id")`
+in the Java code and a line in `LIST` in `EinkSettingsActivity.java`.
+
+## Building
+Requires Java 21, the Android SDK and a GitHub token with `read:packages` for the Morphe Gradle plugin
+(set as `GITHUB_ACTOR` and `GITHUB_TOKEN`).
+```
+./gradlew buildAndroid
+```
+The patches are written to `patches/build/libs/patches-*.mpp`.
+
+## Credits
+- [Morphe](https://morphe.software/): patcher and [patches template](https://github.com/MorpheApp/morphe-patches-template) (GPL-3.0)
+- [Brave](https://github.com/brave/brave-browser) (MPL-2.0)
+
+## License
+GNU General Public License v3, with the additional terms in `NOTICE`. See `LICENSE`.
