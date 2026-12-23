@@ -1,7 +1,7 @@
 # BraveInk
 
-Brave for black-and-white E-Ink. BraveInk is a set of patches for [Morphe](https://morphe.software/) that adapts the
-official Brave APK for Android to E-Ink screens. The patched app is called **Brave E-Ink**, uses the package ID
+Brave for E-Ink. BraveInk is a set of patches for [Morphe](https://morphe.software/) that adapts the official Brave APK
+for Android. It is made for black-and-white E-Ink, but an E-Ink screen is not required. The patched app is called **Brave E-Ink**, uses the package ID
 `com.brave.browser.eink` and is installed next to the normal Brave.
 
 This repository contains only the patches, no Brave APK. BraveInk is not affiliated with Brave Software, Bigme or the Morphe project.
@@ -23,10 +23,18 @@ This repository contains only the patches, no Brave APK. BraveInk is not affilia
 There are 27 patches in total. All of them can be selected one by one and are enabled by default.
 The patch names, the E-Ink menu and its messages are in German.
 
+### Colour E-Ink and other screens
+Colour E-Ink benefits from part of the patches: no animations, still pages, page scrolling with the volume keys, frames
+instead of shadows and the switches for Brave services work independently of colour. To keep colours:
+- Web pages are greyscale, including images, while the contrast mode is on. Hold **volume up** to see them in colour.
+- The interface of the app is black, white and grey. Deselect the greyscale patch when patching to keep Brave's colours.
+
+This has not been tested on colour E-Ink hardware.
+
 ## Requirements
-- Android device with an arm64 processor and an E-Ink screen
+- Android device with an arm64 processor (x86_64 works too, with `BraveMonox64.apk`)
 - [Morphe Manager](https://morphe.software/)
-- `BraveMonoarm64.apk` from the [Brave releases](https://github.com/brave/brave-browser/releases); tested with **1.102.72** and 1.101.67
+- `BraveMonoarm64.apk` from the [Brave releases](https://github.com/brave/brave-browser/releases); tested with **1.102.72** (1.101.67: see [Tested](#tested))
 
 ## Installation
 1. Download `BraveMonoarm64.apk`.
@@ -42,14 +50,22 @@ To remove BraveInk, uninstall **Brave E-Ink**.
 | Action | Result |
 |---|---|
 | Menu (⋮) > **E-Ink** | Switch patches on or off; some apply at once, others after the restart button |
-| Volume down / up | One page down / up |
+| Volume down / up | One page down / up; can be swapped or switched off in the E-Ink menu |
 | Hold volume up | Contrast mode on or off |
 | Brave settings > Homepage | Sets the page opened by new tabs and the home button |
 
 For larger text, use Brave settings > Accessibility > Text scaling.
 
+## Tested
+| Where | What |
+|---|---|
+| Bigme HiBreak (Android 11, arm64), Brave 1.102.72 | All features; the volume key switches (swap, hold, off) measured one by one |
+| Waydroid (Android 13, x86_64), Brave 1.102.72 | Start, contrast mode on and off on a colour screen, page scrolling, volume with page scrolling on and off, E-Ink menu |
+| Morphe Manager 2.12.0 in Waydroid | Adding this repository as a source, patching with 27 patches, installing and starting |
+| Brave 1.101.67 (arm64) | All 27 patches apply; the current release was not run with it |
+
 ## Known limitations
-- The volume keys do not change the volume in this app.
+- While page scrolling is switched on, the volume keys do not change the volume in this app.
 - Brave on Android has no support for browser extensions, and BraveInk does not add it.
 - Do not force stop the app. On the HiBreak, about every second start after a force stop hangs; the unpatched Brave does the same.
 - With the contrast mode on, web pages are greyscale. Small icons on dark pages stay inverted, and background images from stylesheets are not detected.
