@@ -8,6 +8,13 @@ This repository contains only the patches, no Brave APK. BraveInk is not affilia
 
 > BraveInk has been tested on a single device, a Bigme HiBreak (Android 11). Use at your own Risk. This is a Vibecoded project: I organized, planned and tested it myself on my own hardware. If you don't like that, don't use it!
 
+## Screenshots
+Taken on a Bigme HiBreak with a German system language.
+
+| Web page with contrast | Brave menu | E-Ink settings | Brave Search homepage |
+|---|---|---|---|
+| <img src="docs/screenshots/contrast.png" width="200" alt="Wikipedia article with contrast mode"> | <img src="docs/screenshots/menu.png" width="200" alt="Brave menu with lines and the E-Ink entry"> | <img src="docs/screenshots/eink-settings.png" width="200" alt="E-Ink settings page"> | <img src="docs/screenshots/homepage.png" width="200" alt="Brave Search as homepage"> |
+
 ## Features
 - No animations, no smooth scrolling, reduced motion
 - Black, white and grey colours, also for the app icon and the Brave lion
