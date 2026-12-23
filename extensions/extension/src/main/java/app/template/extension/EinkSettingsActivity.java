@@ -57,55 +57,62 @@ public final class EinkSettingsActivity extends Activity {
         }
     }
 
-    private static final Object[] LIST = {
-            "Webseiten",
-            new Entry("contrast", LIVE, "Kontrast", "Seiten in kräftigem Schwarz-Weiß",
-                    new Part("contrast.strength", "Stärke", false,
-                            new String[] {"Leicht", "Normal", "Stark"}, new int[] {0, 1, 2}, 1),
-                    new Part("contrast.dark", "Dunkle Seiten hell umkehren", true),
-                    new Part("contrast.links", "Links im Text unterstreichen", true)),
-            new Entry("still", START, "Webseiten stillhalten", "Weniger Bewegung und Flackern",
-                    new Part("still.gif", "GIFs anhalten", true),
-                    new Part("still.css", "Animationen überspringen", true),
-                    new Part("still.video", "Stumme Videos nicht von selbst starten", true)),
-            new Entry("scroll", START, "Scrollen und Darstellung", "Ruhigeres Bild beim Blättern",
-                    new Part("scroll.smooth", "Ohne weiches Scrollen", true),
-                    new Part("scroll.motion", "Seiten um weniger Bewegung bitten", true),
-                    new Part("scroll.pull", "Ohne Effekt beim Herunterziehen", true),
-                    new Part("scroll.text", "Schrift ohne Farbsäume", true)),
-            "Bedienung",
-            new Entry("keys", LIVE, "Mit Lautstärketasten blättern", "Kurz drücken blättert eine Seite",
-                    new Part("keys.swap", "Lauter blättert weiter statt zurück", false),
-                    new Part("keys.long", "Lauter lang halten: Kontrast an/aus", true)),
-            new Entry("newtab", LIVE, "Neue Tabs öffnen die Startseite", "Statt des Neuer-Tab-Bildschirms"),
-            new Entry("rotation", LIVE, "Untere Leiste nach dem Drehen", "Korrigiert einen Fehler in Brave"),
-            "Aussehen",
-            new Entry("settings", LIVE, "Einstellungen im Bigme-Stil", "Linien und Kästchen"),
-            new Entry("popups", LIVE, "Menüs und Dialoge im Bigme-Stil", "Schwarze Rahmen statt Schatten"),
-            new Entry("border", START, "Rahmen um die Adressleiste", null),
-            new Entry("theme", LIVE, "Seitenfarbe ignorieren", "Adressleiste bleibt weiß; gilt ab der nächsten Seite"),
-            "Brave-Dienste abschalten",
-            new Entry("rewards", START, "Brave Rewards aus", null),
-            new Entry("wallet", START, "Brave Wallet aus", null),
-            new Entry("news", START, "Brave News aus", null),
-            new Entry("vpn", START, "Brave VPN aus", null),
-            new Entry("talk", START, "Brave Talk aus", null),
-            new Entry("leo", START, "Leo (KI) aus", null),
-            new Entry("playlist", START, "Playlist aus", null),
-            new Entry("p3a", START, "Nutzungsstatistik aus", null),
-            new Entry("statsPing", START, "Nutzungs-Ping aus", null),
-            new Entry("webDiscovery", START, "Web Discovery aus", null),
-            "Fest eingebaut",
-            new Entry("anim", FIXED, "Keine Animationen", null),
-            new Entry("gray", FIXED, "Graustufen in der App", null),
-            new Entry("buttons", FIXED, "Adressleiste ohne Symbol-Hintergrund", null),
-            new Entry("lion", FIXED, "Schwarzer Brave-Löwe", null),
-            new Entry("name", FIXED, "Name und Icon", null),
-            new Entry("package", FIXED, "Eigene Paket-ID", null),
-    };
+    private static String t(String en, String de) { return EinkConfig.tr(en, de); }
+
+    /** Bei jedem Zeichnen neu, damit ein Sprachwechsel sofort wirkt. */
+    private static Object[] list() {
+        return new Object[] {
+                t("Web pages", "Webseiten"),
+                new Entry("contrast", LIVE, t("Contrast", "Kontrast"), t("Pages in strong black and white", "Seiten in kräftigem Schwarz-Weiß"),
+                        new Part("contrast.strength", t("Strength", "Stärke"), false,
+                                new String[] {t("Light", "Leicht"), "Normal", t("Strong", "Stark")}, new int[] {0, 1, 2}, 1),
+                        new Part("contrast.dark", t("Show dark pages light", "Dunkle Seiten hell umkehren"), true),
+                        new Part("contrast.links", t("Underline links in text", "Links im Text unterstreichen"), true)),
+                new Entry("still", START, t("Still web pages", "Webseiten stillhalten"), t("Less motion and flicker", "Weniger Bewegung und Flackern"),
+                        new Part("still.gif", t("Stop GIFs", "GIFs anhalten"), true),
+                        new Part("still.css", t("Skip animations", "Animationen überspringen"), true),
+                        new Part("still.video", t("Muted videos do not start by themselves", "Stumme Videos nicht von selbst starten"), true)),
+                new Entry("scroll", START, t("Scrolling and rendering", "Scrollen und Darstellung"), t("A calmer picture while paging", "Ruhigeres Bild beim Blättern"),
+                        new Part("scroll.smooth", t("No smooth scrolling", "Ohne weiches Scrollen"), true),
+                        new Part("scroll.motion", t("Ask pages for reduced motion", "Seiten um weniger Bewegung bitten"), true),
+                        new Part("scroll.pull", t("No pull-down effect", "Ohne Effekt beim Herunterziehen"), true),
+                        new Part("scroll.text", t("Text without colour fringes", "Schrift ohne Farbsäume"), true)),
+                t("Controls", "Bedienung"),
+                new Entry("keys", LIVE, t("Page with the volume keys", "Mit Lautstärketasten blättern"), t("A short press moves one page", "Kurz drücken blättert eine Seite"),
+                        new Part("keys.swap", t("Volume up pages forward instead of back", "Lauter blättert weiter statt zurück"), false),
+                        new Part("keys.long", t("Hold volume up: contrast on/off", "Lauter lang halten: Kontrast an/aus"), true)),
+                new Entry("search", LIVE, t("Brave Search as start page", "Brave Search als Startseite"), t("For new tabs and home, unless you set your own", "Für neue Tabs und Home, wenn keine eigene gesetzt ist")),
+                new Entry("newtab", LIVE, t("New tabs open the start page", "Neue Tabs öffnen die Startseite"), t("Instead of the new tab screen", "Statt des Neuer-Tab-Bildschirms")),
+                new Entry("rotation", LIVE, t("Bottom toolbar after rotating", "Untere Leiste nach dem Drehen"), t("Fixes a bug in Brave", "Korrigiert einen Fehler in Brave")),
+                t("Appearance", "Aussehen"),
+                new Entry("settings", LIVE, t("Bigme-style settings", "Einstellungen im Bigme-Stil"), t("Lines and check boxes", "Linien und Kästchen")),
+                new Entry("popups", LIVE, t("Bigme-style menus and dialogs", "Menüs und Dialoge im Bigme-Stil"), t("Black frames instead of shadows", "Schwarze Rahmen statt Schatten")),
+                new Entry("border", START, t("Frame around the address bar", "Rahmen um die Adressleiste"), null),
+                new Entry("theme", LIVE, t("Ignore page colour", "Seitenfarbe ignorieren"), t("Address bar stays white; from the next page on", "Adressleiste bleibt weiß; gilt ab der nächsten Seite")),
+                t("Switch off Brave services", "Brave-Dienste abschalten"),
+                new Entry("rewards", START, t("Brave Rewards off", "Brave Rewards aus"), null),
+                new Entry("wallet", START, t("Brave Wallet off", "Brave Wallet aus"), null),
+                new Entry("news", START, t("Brave News off", "Brave News aus"), null),
+                new Entry("vpn", START, t("Brave VPN off", "Brave VPN aus"), null),
+                new Entry("talk", START, t("Brave Talk off", "Brave Talk aus"), null),
+                new Entry("leo", START, t("Leo (AI) off", "Leo (KI) aus"), null),
+                new Entry("playlist", START, t("Playlist off", "Playlist aus"), null),
+                new Entry("p3a", START, t("Usage statistics off", "Nutzungsstatistik aus"), null),
+                new Entry("statsPing", START, t("Usage ping off", "Nutzungs-Ping aus"), null),
+                new Entry("webDiscovery", START, t("Web Discovery off", "Web Discovery aus"), null),
+                t("Built in", "Fest eingebaut"),
+                new Entry("anim", FIXED, t("No animations", "Keine Animationen"), null),
+                new Entry("gray", FIXED, t("Greyscale app", "Graustufen in der App"), null),
+                new Entry("buttons", FIXED, t("Address bar without icon background", "Adressleiste ohne Symbol-Hintergrund"), null),
+                new Entry("lion", FIXED, t("Black Brave lion", "Schwarzer Brave-Löwe"), null),
+                new Entry("name", FIXED, t("Name and icon", "Name und Icon"), null),
+                new Entry("package", FIXED, t("Own package ID", "Eigene Paket-ID"), null),
+        };
+    }
 
     private int ink, paper;
     private LinearLayout rows, footer;
+    private TextView close;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -126,9 +133,8 @@ public final class EinkSettingsActivity extends Activity {
         head.setForeground(new EinkUi.Line(ink, dp(1)));
         TextView title = text("E-Ink", 19, true);
         head.addView(title, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
-        TextView close = text("✕", 20, false);
+        close = text("✕", 20, false);
         close.setGravity(Gravity.CENTER);
-        close.setContentDescription("Schließen");
         close.setOnClickListener(v -> finish());
         head.addView(close, new FrameLayout.LayoutParams(dp(56), -1, Gravity.END));
         page.addView(head, new LinearLayout.LayoutParams(-1, dp(55)));
@@ -156,7 +162,10 @@ public final class EinkSettingsActivity extends Activity {
         rows.removeAllViews();
         String heading = null;
         boolean restart = false, fixed = false;
-        for (Object o : LIST) {
+        close.setContentDescription(t("Close", "Schließen"));
+        choice(new Entry("language", LIVE, "", null), new Part("language", t("Language", "Sprache"), false,
+                new String[] {"English", "Deutsch"}, new int[] {0, 1}, 0), 0);
+        for (Object o : list()) {
             if (o instanceof String) {
                 heading = (String) o;
                 continue;
@@ -180,22 +189,23 @@ public final class EinkSettingsActivity extends Activity {
             for (Part p : e.parts) {
                 if (e.kind == START) restart |= EinkConfig.changedSinceStart(p.key, p.fallback());
                 if (!on || p.key.equals("keys.long") && !EinkConfig.installed("contrast")) continue;
-                if (p.names != null) choice(e, p);
+                if (p.names != null) choice(e, p, 24);
                 else {
                     boolean yes = EinkConfig.on(p.key, p.preset);
                     row(p.title, null, 24, yes, () -> change(e, p.key, !yes));
                 }
             }
         }
-        if (fixed) note("Diese Punkte lassen sich nur beim Patchen an- oder abwählen.");
-        else if (rows.getChildCount() == 0) note("Keine E-Ink-Patches eingebaut.");
+        if (fixed) note(t("These can only be selected or deselected when patching.",
+                "Diese Punkte lassen sich nur beim Patchen an- oder abwählen."));
+        else if (rows.getChildCount() == 1) note(t("No E-Ink patches built in.", "Keine E-Ink-Patches eingebaut."));
 
         footer.removeAllViews();
         if (restart) {
             View line = new View(this);
             line.setBackgroundColor(ink);
             footer.addView(line, new LinearLayout.LayoutParams(-1, dp(1)));
-            TextView button = text("Brave neu starten, damit alles wirkt", 17, true);
+            TextView button = text(t("Restart Brave to apply everything", "Brave neu starten, damit alles wirkt"), 17, true);
             button.setGravity(Gravity.CENTER);
             GradientDrawable frame = new GradientDrawable();
             frame.setColor(paper);
@@ -244,12 +254,12 @@ public final class EinkSettingsActivity extends Activity {
     private void row(String title, String text, int indent, boolean on, Runnable tap) {
         LinearLayout row = row(title, text, indent);
         row.addView(new Check(this, on), new LinearLayout.LayoutParams(dp(40), dp(28)));
-        row.setContentDescription(title + (on ? ", an" : ", aus"));
+        row.setContentDescription(title + (on ? t(", on", ", an") : t(", off", ", aus")));
         row.setOnClickListener(v -> tap.run());
     }
 
-    private void choice(Entry e, Part p) {
-        LinearLayout row = row(p.title, null, 24);
+    private void choice(Entry e, Part p, int indent) {
+        LinearLayout row = row(p.title, null, indent);
         int now = EinkConfig.number(p.key, p.choice);
         for (int i = 0; i < p.names.length; i++) {
             int value = p.values[i];

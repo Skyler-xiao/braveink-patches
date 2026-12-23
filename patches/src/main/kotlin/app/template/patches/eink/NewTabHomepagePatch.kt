@@ -15,15 +15,9 @@ private object NewTabUrlFingerprint : Fingerprint(
     strings = listOf("chrome://newtab/", "chrome://history/", "chrome://bookmarks/"),
 )
 
-@Suppress("unused")
-val newTabHomepagePatch = patch(
-    name = "E-Ink: Neue Tabs öffnen die Startseite",
-    description = "Neue Tabs zeigen die eingestellte Startseite statt des bunten Neuer-Tab-Bildschirms.",
-    default = true
-) {
+// Gemeinsamer Eingriff beider Patches; was eingesetzt wird, entscheidet EinkFlags.homepageForNewTab.
+private val newTabHookPatch = patch {
     compatibleWith(COMPATIBILITY_BRAVE)
-
-    dependsOn(menuEntry("newtab"))
 
     extendWith("extensions/extension.mpe")
 
@@ -37,4 +31,26 @@ val newTabHomepagePatch = patch(
             """
         )
     }
+}
+
+@Suppress("unused")
+val newTabHomepagePatch = patch(
+    name = "E-Ink: New tabs open the homepage",
+    description = "New tabs show your homepage instead of the colourful new tab screen.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_BRAVE)
+
+    dependsOn(menuEntry("newtab"), newTabHookPatch)
+}
+
+@Suppress("unused")
+val braveSearchHomepagePatch = patch(
+    name = "E-Ink: Brave Search as homepage",
+    description = "New tabs and home open search.brave.com unless you set your own homepage in Brave.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_BRAVE)
+
+    dependsOn(menuEntry("search"), newTabHookPatch)
 }

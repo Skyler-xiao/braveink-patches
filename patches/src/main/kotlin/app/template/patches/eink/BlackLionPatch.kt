@@ -19,8 +19,8 @@ private fun isBraveOrange(color: String): Boolean {
 // Angefasst werden nur Verläufe, die ganz aus Brave-Orange bestehen.
 @Suppress("unused")
 val blackLionPatch = resourcePatch(
-    name = "E-Ink: Schwarzer Brave-Löwe",
-    description = "Zeichnet den orangen Brave-Löwen schwarz. Grau bedeutet weiterhin, dass der Schutz aus ist.",
+    name = "E-Ink: Black Brave lion",
+    description = "Draws the orange Brave lion black. Grey still means that Shields are off.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -40,7 +40,7 @@ val blackLionPatch = resourcePatch(
                 changed++
             }
         }
-        println("Löwen-Patch: $changed Farbverläufe geschwärzt")
-        if (changed == 0) throw PatchException("Kein oranger Farbverlauf gefunden")
+        println("Black lion: blackened $changed gradients")
+        if (changed == 0) throw PatchException("No orange gradient found")
     }
 }

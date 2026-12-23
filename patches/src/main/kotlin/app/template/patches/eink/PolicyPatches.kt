@@ -49,70 +49,70 @@ private fun policyPatch(title: String, text: String, helper: String) = patch(
 
 @Suppress("unused")
 val rewardsOffPatch = policyPatch(
-    "Brave Rewards aus",
-    "Entfernt Brave Rewards (Belohnungen, BAT-Symbol).",
+    "Brave Rewards off",
+    "Removes Brave Rewards (rewards, BAT icon).",
     "rewards"
 )
 
 @Suppress("unused")
 val walletOffPatch = policyPatch(
-    "Brave Wallet aus",
-    "Entfernt das Krypto-Wallet.",
+    "Brave Wallet off",
+    "Removes the crypto wallet.",
     "wallet"
 )
 
 @Suppress("unused")
 val newsOffPatch = policyPatch(
-    "Brave News aus",
-    "Entfernt Brave News.",
+    "Brave News off",
+    "Removes Brave News.",
     "news"
 )
 
 @Suppress("unused")
 val vpnOffPatch = policyPatch(
-    "Brave VPN aus",
-    "Entfernt das (kostenpflichtige) Brave VPN.",
+    "Brave VPN off",
+    "Removes the (paid) Brave VPN.",
     "vpn"
 )
 
 @Suppress("unused")
 val talkOffPatch = policyPatch(
-    "Brave Talk aus",
-    "Entfernt Brave Talk (Videoanrufe).",
+    "Brave Talk off",
+    "Removes Brave Talk (video calls).",
     "talk"
 )
 
 @Suppress("unused")
 val leoOffPatch = policyPatch(
-    "Leo (KI) aus",
-    "Entfernt den KI-Assistenten Leo.",
+    "Leo (AI) off",
+    "Removes the AI assistant Leo.",
     "leo"
 )
 
 @Suppress("unused")
 val playlistOffPatch = policyPatch(
-    "Playlist aus",
-    "Entfernt die Brave-Playlist.",
+    "Playlist off",
+    "Removes Brave Playlist.",
     "playlist"
 )
 
 @Suppress("unused")
 val p3aOffPatch = policyPatch(
-    "Nutzungsstatistik aus",
-    "Sendet keine Produktstatistik (P3A) an Brave.",
+    "Usage statistics off",
+    "Sends no product statistics (P3A) to Brave.",
     "p3a"
 )
 
 @Suppress("unused")
 val statsPingOffPatch = policyPatch(
-    "Nutzungs-Ping aus",
-    "Sendet keinen täglichen Nutzungs-Ping an Brave.",
+    "Usage ping off",
+    "Sends no daily usage ping to Brave.",
     "statsPing"
 )
 
 @Suppress("unused")
 val webDiscoveryOffPatch = policyPatch(
-    "Web Discovery aus",
-    "Nimmt nicht am Web Discovery Project teil.",
+    "Web Discovery off",
+    "Does not take part in the Web Discovery Project.",
     "webDiscovery"
 )

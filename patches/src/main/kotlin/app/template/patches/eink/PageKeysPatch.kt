@@ -18,8 +18,8 @@ private object DispatchKeyEventFingerprint : Fingerprint(
 
 @Suppress("unused")
 val pageKeysPatch = patch(
-    name = "E-Ink: Lautstärketasten blättern",
-    description = "Lauter = eine Seite hoch, Leiser = eine Seite runter (statt Lautstärke).",
+    name = "E-Ink: Page with the volume keys",
+    description = "Volume up = one page up, volume down = one page down (instead of volume).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)

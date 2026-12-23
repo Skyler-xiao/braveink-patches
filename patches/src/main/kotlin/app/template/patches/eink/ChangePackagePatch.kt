@@ -13,8 +13,8 @@ private const val NEW = "com.brave.browser.eink"
 // die Klassen heißen org.chromium.* und bleiben unverändert.
 @Suppress("unused")
 val changePackagePatch = resourcePatch(
-    name = "E-Ink: eigene Paket-ID",
-    description = "Ändert com.brave.browser in $NEW, damit sie neben dem normalen Brave installierbar ist.",
+    name = "E-Ink: Own package ID",
+    description = "Changes com.brave.browser to $NEW so it installs next to the normal Brave.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -39,7 +39,7 @@ val changePackagePatch = resourcePatch(
                 }
             }
         }
-        println("Paket-Patch: $changed Attribute umgeschrieben")
-        if (changed == 0) throw PatchException("Kein Vorkommen von $ORIGINAL gefunden")
+        println("Package ID: rewrote $changed attributes")
+        if (changed == 0) throw PatchException("No occurrence of $ORIGINAL found")
     }
 }

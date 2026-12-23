@@ -13,8 +13,8 @@ private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 // Wir machen beide durchsichtig. Gefunden werden sie an der Form, nicht am Namen.
 @Suppress("unused")
 val addressBarButtonsPatch = resourcePatch(
-    name = "E-Ink: Adressleiste ohne Symbol-Hintergrund",
-    description = "Macht den Hintergrund der Brave-Symbole in der Adressleiste durchsichtig, damit der Rahmen sichtbar bleibt.",
+    name = "E-Ink: Address bar without icon background",
+    description = "Makes the background of the Brave icons in the address bar transparent so the frame stays visible.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -40,7 +40,7 @@ val addressBarButtonsPatch = resourcePatch(
                 }
             }
         }
-        println("Symbol-Hintergrund-Patch: $changed Drawable(s) durchsichtig gemacht")
-        if (changed == 0) throw PatchException("Kein passendes Drawable gefunden")
+        println("Address bar icons: made $changed drawable(s) transparent")
+        if (changed == 0) throw PatchException("No matching drawable found")
     }
 }

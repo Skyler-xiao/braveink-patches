@@ -33,8 +33,8 @@ private object BottomBarVisibilityFingerprint : Fingerprint(
 
 @Suppress("unused")
 val rotationPatch = patch(
-    name = "E-Ink: Untere Leiste nach dem Drehen",
-    description = "Behebt einen Brave-Fehler: Nach Querformat und zurück fehlte im Hochformat die untere Leiste.",
+    name = "E-Ink: Bottom toolbar after rotating",
+    description = "Fixes a Brave bug: the bottom toolbar was missing in portrait after rotating to landscape and back.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)

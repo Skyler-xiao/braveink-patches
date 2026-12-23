@@ -16,8 +16,8 @@ private val ANIMATION_TAGS = listOf(
 
 @Suppress("unused")
 val noAnimationsPatch = resourcePatch(
-    name = "E-Ink: keine Animationen",
-    description = "Setzt die Dauer aller Animationen auf 0 (weniger Ghosting auf E-Ink).",
+    name = "E-Ink: No animations",
+    description = "Sets the duration of all animations to 0 (less ghosting on E-Ink).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -46,7 +46,7 @@ val noAnimationsPatch = resourcePatch(
             }
         }
 
-        println("E-Ink-Patch: $changedElements Animationen in $changedFiles Dateien auf Dauer 0 gesetzt")
-        if (changedElements == 0) throw PatchException("Keine Animationen gefunden, Patch wirkungslos")
+        println("No animations: set $changedElements animations in $changedFiles files to duration 0")
+        if (changedElements == 0) throw PatchException("No animations found, patch has no effect")
     }
 }

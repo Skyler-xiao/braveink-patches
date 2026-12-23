@@ -23,8 +23,8 @@ private object LocationBarColorFingerprint : Fingerprint(
 
 @Suppress("unused")
 val addressBarBorderPatch = patch(
-    name = "E-Ink: Rahmen um die Adressleiste",
-    description = "Zeichnet einen schwarzen 1,5-dp-Rahmen um die Adressleiste.",
+    name = "E-Ink: Frame around the address bar",
+    description = "Draws a black 1.5 dp frame around the address bar.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)

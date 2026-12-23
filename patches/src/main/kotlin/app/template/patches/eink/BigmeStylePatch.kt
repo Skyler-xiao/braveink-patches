@@ -44,8 +44,8 @@ private fun stylePatch(id: String, title: String, text: String, install: String,
 @Suppress("unused")
 val settingsStylePatch = stylePatch(
     "settings",
-    "Einstellungen im Bigme-Stil",
-    "Einstellungen und Unterseiten: Titel mittig, schwarze Trennlinien, größere Schrift, Kästchen statt Schalter.",
+    "Bigme-style settings",
+    "Settings and subpages: centred title, black dividers, larger text, check boxes instead of switches.",
     "installSettings"
 ) {
     val stylers = CardStylerFingerprint.classDef.methods.filter {
@@ -71,7 +71,7 @@ val settingsStylePatch = stylePatch(
 @Suppress("unused")
 val popupStylePatch = stylePatch(
     "popups",
-    "Menüs und Dialoge im Bigme-Stil",
-    "⋮-Menü, Kontextmenüs und Dialoge: schwarzer Rahmen und Trennlinien statt Schatten. Tab-Ansicht bleibt unverändert.",
+    "Bigme-style menus and dialogs",
+    "Menus and dialogs: black frames and lines instead of shadows; the tab view is unchanged.",
     "installPopups"
 )

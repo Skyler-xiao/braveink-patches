@@ -82,16 +82,16 @@ private fun pagePatch(id: String, title: String, text: String, install: String) 
 @Suppress("unused")
 val pageContrastPatch = pagePatch(
     "contrast",
-    "Kontrast auf jeder Seite",
-    "Graustufen, Kontrast, dunkle Seiten umkehren, schon vor dem ersten Bild. " +
-        "Umschalten: Lautstärke „Lauter“ lang halten.",
+    "Contrast on every page",
+    "Greyscale, contrast, dark pages shown light, from the first frame on. " +
+        "Toggle: hold volume up.",
     "installContrast"
 )
 
 @Suppress("unused")
 val stillPagesPatch = pagePatch(
     "still",
-    "Webseiten stillhalten",
-    "GIFs bleiben stehen, CSS-Animationen springen direkt ans Ziel, stumme Autoplay-Videos starten nicht von selbst.",
+    "Still web pages",
+    "GIFs stand still, CSS animations jump to their end, muted autoplay videos do not start by themselves.",
     "installStillPages"
 )

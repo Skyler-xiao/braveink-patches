@@ -58,7 +58,7 @@ private val settingsActivityPatch = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { doc ->
             val application = doc.getElementsByTagName("application").item(0) as? Element
-                ?: throw PatchException("<application> nicht gefunden")
+                ?: throw PatchException("<application> not found")
             val activity = doc.createElement("activity")
             mapOf(
                 "name" to "app.template.extension.EinkSettingsActivity",
@@ -72,8 +72,8 @@ private val settingsActivityPatch = resourcePatch {
 
 @Suppress("unused")
 val menuPatch = patch(
-    name = "E-Ink: Einstellungen im Menü",
-    description = "Eintrag „E-Ink“ im Drei-Punkte-Menü: eingebaute Patches an- und abschalten und fein einstellen.",
+    name = "E-Ink: Settings in the menu",
+    description = "An E-Ink entry in the three-dot menu: switch built-in patches on and off and adjust them. English or German.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -86,7 +86,7 @@ val menuPatch = patch(
         MenuListFingerprint.method.apply {
             val returns = implementation!!.instructions.withIndex()
                 .filter { it.value.opcode == Opcode.RETURN_OBJECT }.map { it.index }
-            if (returns.isEmpty()) throw PatchException("Menüliste ohne Rückgabe")
+            if (returns.isEmpty()) throw PatchException("Menu list has no return")
             returns.reversed().forEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
                 // Sprungziele zeigen auf die alte Stelle: dort den Aufruf hinsetzen, die Rückgabe dahinter.

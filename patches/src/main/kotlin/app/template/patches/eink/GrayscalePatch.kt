@@ -29,8 +29,8 @@ internal fun toEinkGray(color: String): String? {
 
 @Suppress("unused")
 val grayscalePatch = resourcePatch(
-    name = "E-Ink: Graustufen und Kontrast",
-    description = "Wandelt alle festen Farben in Schwarz, Weiß und Grau um.",
+    name = "E-Ink: Greyscale and contrast",
+    description = "Turns all fixed colours into black, white and grey.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -66,7 +66,7 @@ val grayscalePatch = resourcePatch(
             }
         }
 
-        println("Graustufen-Patch: $values Farbwerte, $selectors Selektor-Einträge umgewandelt")
-        if (values == 0) throw PatchException("Keine Farbwerte gefunden, Patch wirkungslos")
+        println("Greyscale: converted $values colours and $selectors selector entries")
+        if (values == 0) throw PatchException("No colours found, patch has no effect")
     }
 }

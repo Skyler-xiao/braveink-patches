@@ -20,8 +20,8 @@ private object SetThemeColorFingerprint : Fingerprint(
 
 @Suppress("unused")
 val themeColorPatch = patch(
-    name = "E-Ink: Seitenfarbe ignorieren",
-    description = "Die Werkzeugleiste übernimmt nicht mehr die theme-color der Seite (kein Dunkelgrau auf GitHub).",
+    name = "E-Ink: Ignore page colour",
+    description = "The toolbar no longer takes the page's theme-color (no dark grey on GitHub).",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)

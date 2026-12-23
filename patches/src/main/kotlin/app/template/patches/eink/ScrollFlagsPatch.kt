@@ -19,8 +19,8 @@ internal object CommandLineInitFingerprint : Fingerprint(
 
 @Suppress("unused")
 val scrollFlagsPatch = patch(
-    name = "E-Ink: Scroll- und Render-Schalter",
-    description = "Setzt Chromium-Schalter: kein Smooth-Scrolling, reduzierte Bewegung, Graustufen-Text.",
+    name = "E-Ink: Scrolling and rendering switches",
+    description = "Sets Chromium switches: no smooth scrolling, reduced motion, greyscale text.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)

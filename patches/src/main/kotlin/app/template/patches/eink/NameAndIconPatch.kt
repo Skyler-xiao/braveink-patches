@@ -13,8 +13,8 @@ private const val APP_NAME = "Brave E-Ink"
 // die wir als Vordergrund nehmen -> schwarz auf weiß. Gefunden wird es am Inhalt (<adaptive-icon>).
 @Suppress("unused")
 val nameAndIconPatch = resourcePatch(
-    name = "E-Ink: Name und Icon",
-    description = "Nennt die App \"$APP_NAME\" und nutzt ein schwarz-weißes Icon.",
+    name = "E-Ink: Name and icon",
+    description = "Names the app \"$APP_NAME\" and uses a black-and-white icon.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BRAVE)
@@ -24,7 +24,7 @@ val nameAndIconPatch = resourcePatch(
     execute {
         document("AndroidManifest.xml").use { doc ->
             val application = doc.getElementsByTagName("application").item(0) as? Element
-                ?: throw PatchException("<application> nicht gefunden")
+                ?: throw PatchException("<application> not found")
             application.setAttributeNS(ANDROID_NS, "android:label", APP_NAME)
         }
 
@@ -38,10 +38,13 @@ val nameAndIconPatch = resourcePatch(
                 val drawable = mono.getAttributeNS(ANDROID_NS, "drawable")
                 if (drawable.isEmpty()) return@use
                 fore.setAttributeNS(ANDROID_NS, "android:drawable", drawable)
+                // Das runde Icon hat als Hintergrund ein Bild mit dem orangen Löwen: durch Weiß ersetzen.
+                (root.getElementsByTagName("background").item(0) as? Element)
+                    ?.setAttributeNS(ANDROID_NS, "android:drawable", "@android:color/white")
                 icons++
             }
         }
-        println("Name-Patch: Label gesetzt, $icons adaptive Icons umgestellt")
-        if (icons == 0) throw PatchException("Kein adaptives Icon mit monochrome-Ebene gefunden")
+        println("Name and icon: set the label, changed $icons adaptive icons")
+        if (icons == 0) throw PatchException("No adaptive icon with a monochrome layer found")
     }
 }

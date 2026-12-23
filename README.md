@@ -6,6 +6,9 @@ for Android. It is made for black-and-white E-Ink, but an E-Ink screen is not re
 
 This repository contains only the patches, no Brave APK. BraveInk is not affiliated with Brave Software, Bigme or the Morphe project.
 
+> **Not in a release yet:** the Brave Search homepage patch, the English patch names and menu, and the round icon fix
+> are on `main`; release 1.0.0 does not contain them.
+
 > **Status:** Work in progress. BraveInk has been tested on a single device, a Bigme HiBreak (Android 11). Use at your own Risk. This is a Vibecoded project: I organized, planned and tested it myself on my own hardware. If you don't like that, don't use it!
 
 ## Features
@@ -15,13 +18,13 @@ This repository contains only the patches, no Brave APK. BraveInk is not affilia
 - Pages hold still: GIFs, CSS animations and autoplay videos do not move on their own
 - Page scrolling with the volume keys; hold **volume up** to switch the contrast mode on or off
 - Frame around the address bar; menus, dialogs and settings with lines and borders instead of shadows
-- New tabs open your homepage
+- New tabs open your homepage; Brave Search (`search.brave.com`) is the homepage until you set your own
+- The E-Ink menu is in English and can be switched to German
 - Rewards, Wallet, News, VPN, Talk, Leo, Playlist, usage statistics, usage ping and Web Discovery can each be switched off
 - An **E-Ink** entry in the Brave menu to switch the built-in patches on and off
 - Fixes the missing bottom toolbar after rotating the screen
 
-There are 27 patches in total. All of them can be selected one by one and are enabled by default.
-The patch names, the E-Ink menu and its messages are in German.
+There are 28 patches in total. All of them can be selected one by one and are enabled by default.
 
 ### Colour E-Ink and other screens
 Colour E-Ink benefits from part of the patches: no animations, still pages, page scrolling with the volume keys, frames
@@ -52,7 +55,8 @@ To remove BraveInk, uninstall **Brave E-Ink**.
 | Menu (⋮) > **E-Ink** | Switch patches on or off; some apply at once, others after the restart button |
 | Volume down / up | One page down / up; can be swapped or switched off in the E-Ink menu |
 | Hold volume up | Contrast mode on or off |
-| Brave settings > Homepage | Sets the page opened by new tabs and the home button |
+| Menu (⋮) > **E-Ink** > Language | English (default) or German |
+| Brave settings > Homepage | Sets your own page for new tabs and the home button, instead of Brave Search |
 
 For larger text, use Brave settings > Accessibility > Text scaling.
 
@@ -61,8 +65,9 @@ For larger text, use Brave settings > Accessibility > Text scaling.
 |---|---|
 | Bigme HiBreak (Android 11, arm64), Brave 1.102.72 | All features; the volume key switches (swap, hold, off) measured one by one |
 | Waydroid (Android 13, x86_64), Brave 1.102.72 | Start, contrast mode on and off on a colour screen, page scrolling, volume with page scrolling on and off, E-Ink menu |
-| Morphe Manager 2.12.0 in Waydroid | Adding this repository as a source, patching with 27 patches, installing and starting |
-| Brave 1.101.67 (arm64) | All 27 patches apply; the current release was not run with it |
+| Waydroid, fresh install | Brave Search on first start, home button and new tab; switch off; own homepage takes priority; English and German menu |
+| Morphe Manager 2.12.0 in Waydroid | Adding this repository as a source, patching with the 27 patches of 1.0.0, installing and starting |
+| Brave 1.101.67 (arm64) | All 27 patches of 1.0.0 apply; the release was not run with it |
 
 ## Known limitations
 - While page scrolling is switched on, the volume keys do not change the volume in this app.
@@ -78,7 +83,7 @@ Contributions are welcome. For bug reports, please open an issue with the Brave 
 For larger changes, please open an issue first.
 
 A new patch that should appear in the E-Ink menu needs `dependsOn(menuEntry("id"))`, a check of `EinkConfig.on("id")`
-in the Java code and a line in `LIST` in `EinkSettingsActivity.java`.
+in the Java code and a line in `list()` in `EinkSettingsActivity.java`, with the text in English and German.
 
 ## Building
 Requires Java 21, the Android SDK and a GitHub token with `read:packages` for the Morphe Gradle plugin

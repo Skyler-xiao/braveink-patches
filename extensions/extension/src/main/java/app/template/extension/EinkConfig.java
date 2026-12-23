@@ -63,6 +63,9 @@ public final class EinkConfig {
         return now;
     }
 
+    /** Text in der gewaehlten Sprache: Englisch ist Vorgabe, Deutsch laesst sich im Menue "E-Ink" waehlen. */
+    static String tr(String en, String de) { return number("language", 0) == 1 ? de : en; }
+
     public static boolean on(String key) { return on(key, true); }
 
     static boolean on(String key, boolean preset) {

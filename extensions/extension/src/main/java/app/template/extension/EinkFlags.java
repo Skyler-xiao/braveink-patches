@@ -31,29 +31,43 @@ public class EinkFlags {
 
     private static final String NEW_TAB = "chrome-native://newtab/";
 
+    private static final String BRAVE_SEARCH = "https://search.brave.com/";
+
     /**
-     * Neue Tabs oeffnen die eingestellte Startseite statt des Neuer-Tab-Bildschirms.
-     * Liest die Chromium-Einstellungen direkt (gleiche SharedPreferences wie die App).
-     * Bei jedem Problem oder wenn die Startseite "Neuer Tab" ist, bleibt die Adresse unveraendert.
+     * Ersetzt den Neuer-Tab-Bildschirm: durch die eigene Startseite (Patch "newtab") oder,
+     * wenn keine eigene gesetzt ist, durch Brave Search (Patch "search").
      */
     public static String homepageForNewTab(String url) {
-        if (!NEW_TAB.equals(url) || !EinkConfig.on("newtab")) return url;
+        if (!NEW_TAB.equals(url)) return url;
+        boolean search = EinkConfig.installed("search") && EinkConfig.on("search");
+        boolean own = EinkConfig.installed("newtab") && EinkConfig.on("newtab");
+        if (!search && !own) return url;
+        String home = ownHomepage();
+        if (home != null) return home;
+        return search ? BRAVE_SEARCH : url;
+    }
+
+    /**
+     * Die in Brave eingestellte eigene Startseite, sonst null.
+     * Liest die Chromium-Einstellungen direkt (gleiche SharedPreferences wie die App).
+     */
+    private static String ownHomepage() {
         try {
             Class<?> thread = Class.forName("android.app.ActivityThread");
             android.app.Application app =
                     (android.app.Application) thread.getMethod("currentApplication").invoke(null);
-            if (app == null) return url;
+            if (app == null) return null;
             android.content.SharedPreferences prefs =
                     android.preference.PreferenceManager.getDefaultSharedPreferences(app);
-            if (!prefs.getBoolean("homepage", true)) return url;
-            if (prefs.getBoolean("Chrome.Homepage.UseNTP", false)) return url;
-            if (prefs.getBoolean("homepage_partner_enabled", true)) return url;
+            if (!prefs.getBoolean("homepage", true)) return null;
+            if (prefs.getBoolean("Chrome.Homepage.UseNTP", false)) return null;
+            if (prefs.getBoolean("homepage_partner_enabled", true)) return null;
 
             String custom = prefs.getString("Chrome.Homepage.CustomGurl", "");
             if (custom == null || custom.isEmpty()) {
                 custom = prefs.getString("homepage_custom_uri", "");
             }
-            if (custom == null || custom.isEmpty()) return url;
+            if (custom == null || custom.isEmpty()) return null;
             // Serialisiertes GURL: "<len>\0" + "1\0valid\0parsed\0spec" -> die Adresse steht hinten.
             int cut = custom.lastIndexOf('\0');
             String spec = cut >= 0 ? custom.substring(cut + 1) : custom;
@@ -61,7 +75,7 @@ public class EinkFlags {
         } catch (Throwable ignored) {
             // Im Zweifel nichts aendern.
         }
-        return url;
+        return null;
     }
 
     // Zuletzt vom System gemeldete Ausrichtung (0 = noch nie gedreht).
@@ -310,7 +324,8 @@ public class EinkFlags {
             EinkConfig.set("contrast", now);
             android.app.Application app = (android.app.Application) Class.forName("android.app.ActivityThread")
                     .getMethod("currentApplication").invoke(null);
-            android.widget.Toast.makeText(app, now ? "E-Ink-Kontrast: AN" : "E-Ink-Kontrast: AUS",
+            android.widget.Toast.makeText(app, now ? EinkConfig.tr("E-Ink contrast: ON", "E-Ink-Kontrast: AN")
+                            : EinkConfig.tr("E-Ink contrast: OFF", "E-Ink-Kontrast: AUS"),
                     android.widget.Toast.LENGTH_SHORT).show();
             refreshPage();
         } catch (Throwable ignored) {
