@@ -13,7 +13,7 @@ private const val NEW = "com.brave.browser.eink"
 // die Klassen heißen org.chromium.* und bleiben unverändert.
 @Suppress("unused")
 val changePackagePatch = resourcePatch(
-    name = "E-Ink: Own package ID",
+    name = "Own package ID",
     description = "Changes com.brave.browser to $NEW so it installs next to the normal Brave.",
     default = true
 ) {

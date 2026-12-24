@@ -23,7 +23,7 @@ private object AppRestrictionsFingerprint : Fingerprint(
 // Ein Patch je Richtlinie, damit jede einzeln an- und abwaehlbar ist. Jeder haengt seinen Aufruf direkt
 // hinter das move-result-object; eigene Java-Methoden je Richtlinie, damit keine freien Register noetig sind.
 private fun policyPatch(title: String, text: String, helper: String) = patch(
-    name = "E-Ink: $title",
+    name = "Debloat: $title",
     description = text,
     default = true
 ) {
@@ -49,70 +49,70 @@ private fun policyPatch(title: String, text: String, helper: String) = patch(
 
 @Suppress("unused")
 val rewardsOffPatch = policyPatch(
-    "Brave Rewards off",
+    "Brave Rewards",
     "Removes Brave Rewards (rewards, BAT icon).",
     "rewards"
 )
 
 @Suppress("unused")
 val walletOffPatch = policyPatch(
-    "Brave Wallet off",
+    "Brave Wallet",
     "Removes the crypto wallet.",
     "wallet"
 )
 
 @Suppress("unused")
 val newsOffPatch = policyPatch(
-    "Brave News off",
+    "Brave News",
     "Removes Brave News.",
     "news"
 )
 
 @Suppress("unused")
 val vpnOffPatch = policyPatch(
-    "Brave VPN off",
+    "Brave VPN",
     "Removes the (paid) Brave VPN.",
     "vpn"
 )
 
 @Suppress("unused")
 val talkOffPatch = policyPatch(
-    "Brave Talk off",
+    "Brave Talk",
     "Removes Brave Talk (video calls).",
     "talk"
 )
 
 @Suppress("unused")
 val leoOffPatch = policyPatch(
-    "Leo (AI) off",
+    "Leo (AI)",
     "Removes the AI assistant Leo.",
     "leo"
 )
 
 @Suppress("unused")
 val playlistOffPatch = policyPatch(
-    "Playlist off",
+    "Playlist",
     "Removes Brave Playlist.",
     "playlist"
 )
 
 @Suppress("unused")
 val p3aOffPatch = policyPatch(
-    "Usage statistics off",
+    "Usage statistics",
     "Sends no product statistics (P3A) to Brave.",
     "p3a"
 )
 
 @Suppress("unused")
 val statsPingOffPatch = policyPatch(
-    "Usage ping off",
+    "Usage ping",
     "Sends no daily usage ping to Brave.",
     "statsPing"
 )
 
 @Suppress("unused")
 val webDiscoveryOffPatch = policyPatch(
-    "Web Discovery off",
+    "Web Discovery",
     "Does not take part in the Web Discovery Project.",
     "webDiscovery"
 )

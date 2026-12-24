@@ -29,6 +29,8 @@ Taken on a Bigme HiBreak with a German system language.
 - Fixes the missing bottom toolbar after rotating the screen
 
 There are 28 patches in total. All of them can be selected one by one and are enabled by default.
+Patches starting with **E-Ink:** change display and operation for E-Ink, **Debloat:** switches off a Brave service,
+and the rest (package ID, name and icon, homepage, rotation fix) is general.
 
 ### Colour E-Ink and other screens
 Colour E-Ink benefits from part of the patches: no animations, still pages, page scrolling with the volume keys, frames

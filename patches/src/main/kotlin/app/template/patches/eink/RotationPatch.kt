@@ -33,7 +33,7 @@ private object BottomBarVisibilityFingerprint : Fingerprint(
 
 @Suppress("unused")
 val rotationPatch = patch(
-    name = "E-Ink: Bottom toolbar after rotating",
+    name = "Bottom toolbar after rotating",
     description = "Fixes a Brave bug: the bottom toolbar was missing in portrait after rotating to landscape and back.",
     default = true
 ) {

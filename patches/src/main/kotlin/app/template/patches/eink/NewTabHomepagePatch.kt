@@ -35,7 +35,7 @@ private val newTabHookPatch = patch {
 
 @Suppress("unused")
 val newTabHomepagePatch = patch(
-    name = "E-Ink: New tabs open the homepage",
+    name = "New tabs open the homepage",
     description = "New tabs show your homepage instead of the colourful new tab screen.",
     default = true
 ) {
@@ -46,7 +46,7 @@ val newTabHomepagePatch = patch(
 
 @Suppress("unused")
 val braveSearchHomepagePatch = patch(
-    name = "E-Ink: Brave Search as homepage",
+    name = "Brave Search as homepage",
     description = "New tabs and home open search.brave.com unless you set your own homepage in Brave.",
     default = true
 ) {

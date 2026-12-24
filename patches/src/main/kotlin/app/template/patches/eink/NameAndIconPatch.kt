@@ -13,7 +13,7 @@ private const val APP_NAME = "Brave E-Ink"
 // die wir als Vordergrund nehmen -> schwarz auf weiß. Gefunden wird es am Inhalt (<adaptive-icon>).
 @Suppress("unused")
 val nameAndIconPatch = resourcePatch(
-    name = "E-Ink: Name and icon",
+    name = "Name and icon",
     description = "Names the app \"$APP_NAME\" and uses a black-and-white icon.",
     default = true
 ) {
